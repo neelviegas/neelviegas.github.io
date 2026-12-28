@@ -270,6 +270,17 @@ a:hover { color: var(--accent); }
   gap: 22px; margin-top: 30px; align-items: start;
 }
 @media (max-width: 860px) { .kart-grid { grid-template-columns: 1fr; } }
+/* before/after pair: same crop on both, side by side on phones too; click opens the full photo */
+.kart-grid.kart-compare { grid-template-columns: 1fr 1fr; margin-top: 22px; }
+.kart-compare img { aspect-ratio: 1; object-fit: cover; }
+.kart-compare figure:first-child img { object-position: 50% 52%; }
+.kart-compare figure:last-child img { object-position: 50% 37%; }
+@media (max-width: 860px) { .kart-grid.kart-compare { gap: 12px; } }
+.kart-video { max-width: 760px; margin: 22px auto 0; }
+.kart-video video {
+  width: 100%; aspect-ratio: 854 / 480; display: block;
+  border: 1px solid var(--line); border-radius: 4px; background: #000;
+}
 
 /* masonry: photos pack by height, no gaps */
 .masonry { columns: 2; column-gap: 22px; margin-top: 30px; }
